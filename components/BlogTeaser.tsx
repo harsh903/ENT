@@ -10,8 +10,8 @@ export default function BlogTeaser() {
           <div>
             <SectionLabel index="07" title="From the blog" />
             <h2 className="mt-5 font-display tracking-tightest text-[36px] sm:text-[48px] lg:text-[56px] leading-[1.02] text-ink-900 text-balance">
-              Notes on ENT health,
-              <span className="font-light text-brand-600"> in plain language.</span>
+              Notes on
+              <span className="font-light text-brand-600"> ENT health.</span>
             </h2>
           </div>
           <a href="/blog" className="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-paper-50 px-5 py-2.5 text-[13px] text-brand-700 hover:bg-brand-50 transition-colors">
