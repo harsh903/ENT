@@ -1,91 +1,129 @@
 import { SectionLabel } from "./About";
-import { EquipmentIllo } from "./Illos";
+import { Icon } from "./Icons";
+import Photo from "./Photo";
 
-const credentials: { year?: string; degree: string; school?: string }[] = [
-  { year: "Medicine", degree: "MBBS", school: "Bachelor of Medicine & Bachelor of Surgery" },
-  { degree: "DNS" },
-  { year: "Specialist", degree: "MS - ENT", school: "Master of Surgery, Otorhinolaryngology" },
-  { year: "Management", degree: "MBA", school: "Master of Business Administration" },
-  { year: "Industrial Health", degree: "AFIH", school: "Associate Fellow of Industrial Health" },
+const credentials = [
+  { degree: "MBBS", school: "Bachelor of Medicine & Bachelor of Surgery", tag: "Medicine" },
+  { degree: "MS (ENT)", school: "Master of Surgery, Otorhinolaryngology", tag: "Specialist" },
+  { degree: "DNB", school: "Diplomate of National Board", tag: "Specialist" },
 ];
 
-const languages = [
-  "Bengali",
-  "English",
-  "Hindi",
+const additional = ["MBA · Master of Business Administration", "AFIH · Associate Fellow of Industrial Health"];
+
+const interests = [
+  { title: "Nasal endoscopy", body: "Looking directly inside the nose and sinuses to find the cause of blockage, polyps or recurring sinusitis." },
+  { title: "Throat endoscopy", body: "Examining the throat and voice box to assess hoarseness, swallowing trouble and persistent throat symptoms." },
+  { title: "Vertigo & balance", body: "Careful bedside assessment of dizziness and BPPV, including repositioning manoeuvres." },
 ];
 
 const expertise = [
-  "ENT consultation & assessment",
-  "Otology",
-  "Endoscopy",
+  "Ear infections & hearing problems",
+  "Sinusitis & nasal allergies",
+  "Throat infections & voice disorders",
+  "Paediatric ENT conditions",
   "Vertigo, BPPV & balance disorders",
-  "Vestibular migraine & Ménière's disease",
-  "Tinnitus & hearing-related dizziness",
-  "Corporate & occupational healthcare",
-  "Medical education & teaching",
+  "Tinnitus",
+  "Occupational & corporate health",
+  "Holistic wellbeing",
 ];
+
+const languages = ["English", "Hindi", "Bengali", "Sanskrit"];
 
 export default function Education() {
   return (
-    <section className="relative py-24 lg:py-28 bg-forest-600 text-parchment-100 overflow-hidden">
+    <section id="doctor" className="relative py-24 lg:py-28 bg-brand-800 text-paper-100 overflow-hidden">
       <DotsPattern />
 
-      {/* equipment illustration strip */}
-      <div className="absolute right-0 top-0 bottom-0 w-1/3 hidden lg:block opacity-70 pointer-events-none">
-        <EquipmentIllo className="w-full h-full" />
-        <div className="absolute inset-0 bg-gradient-to-l from-transparent via-transparent to-forest-600" />
-      </div>
-
       <div className="relative mx-auto max-w-[1320px] px-6 lg:px-10">
-        <div className="text-parchment-100/80">
-          <div className="flex items-center gap-4">
-            <span className="font-mono text-[11px] uppercase tracking-ultra text-terracotta-400">§ 05</span>
-            <span className="deco-rule w-12 text-parchment-100/40" />
-            <span className="font-mono text-[11px] uppercase tracking-ultra">Credentials</span>
+        <SectionLabel index="04" title="Meet the doctor" light />
+
+        <div className="mt-8 grid lg:grid-cols-12 gap-10 items-end">
+          <div className="lg:col-span-8">
+            <h2 className="font-display tracking-tightest text-[36px] sm:text-[48px] lg:text-[56px] leading-[1.02] text-paper-50 text-balance">
+              Dr. Anushri Mukhopadhyay
+              <span className="block font-light text-brand-200 text-[24px] sm:text-[30px] lg:text-[34px] mt-2">
+                ENT Specialist · MBBS, MS (ENT), DNB
+              </span>
+            </h2>
+            <p className="mt-6 max-w-[62ch] text-[15.5px] leading-[1.75] text-paper-100/85">
+              Dr. Mukhopadhyay has worked in medicine for more than 20 years, in clinics, in government health
+              services with the Department of Health &amp; Family Welfare in Chhattisgarh, in medical education and in
+              corporate healthcare. That range shows in how she practises. She listens first, explains plainly, and
+              looks at the whole person rather than one symptom in isolation.
+            </p>
+          </div>
+          <div className="lg:col-span-4">
+            <div className="aspect-[4/3] rounded-2xl overflow-hidden border border-paper-100/15">
+              <Photo slot="endoscopy" icon="endoscope" label="Endoscopy" alt="ENT endoscopy examination at the clinic" />
+            </div>
           </div>
         </div>
 
-        <h2 className="mt-5 font-display tracking-tightest text-[40px] sm:text-[54px] lg:text-[64px] leading-[0.98] text-parchment-50 max-w-[16ch] text-balance">
-          Trained to treat,
-          <span className="italic font-light text-terracotta-400"> trained</span> to listen.
-        </h2>
-
-        <div className="mt-12 grid lg:grid-cols-12 gap-10">
-          <div className="lg:col-span-7 space-y-4">
-            {credentials.map((c, i) => (
-              <article key={i} className="group rounded-2xl border border-parchment-100/15 bg-forest-700/40 p-6 hover:bg-forest-700/65 transition-colors">
-                <div className="flex items-baseline justify-between gap-4 flex-wrap">
-                  <div className="font-display text-[24px] tracking-tightest text-parchment-50 leading-tight">{c.degree}</div>
-                  {c.year && <div className="font-mono text-[11px] uppercase tracking-ultra text-terracotta-400">{c.year}</div>}
-                </div>
-                {c.school && <div className="mt-1 italic text-parchment-100/80 text-[14px]">{c.school}</div>}
-              </article>
-            ))}
-          </div>
-
-          <div className="lg:col-span-5 space-y-8">
-            <div>
-              <div className="font-mono text-[11px] uppercase tracking-ultra text-parchment-100/70 mb-4">Areas of expertise</div>
-              <ul className="space-y-2">
-                {expertise.map((e) => (
-                  <li key={e} className="flex items-center gap-2 text-[14px] text-parchment-100/90">
-                    <span className="inline-block h-1 w-3 bg-terracotta-400" />
-                    {e}
-                  </li>
+        <div className="mt-14 grid lg:grid-cols-12 gap-8">
+          {/* Qualifications */}
+          <div className="lg:col-span-5">
+            <Heading icon="award">Qualifications</Heading>
+            <div className="mt-4 space-y-3">
+              {credentials.map((c) => (
+                <article key={c.degree} className="rounded-2xl border border-paper-100/15 bg-brand-900/40 px-5 py-4">
+                  <div className="flex items-baseline justify-between gap-4">
+                    <div className="font-display text-[22px] tracking-tightest text-paper-50">{c.degree}</div>
+                    <div className="font-mono text-[10px] uppercase tracking-ultra text-brand-200">{c.tag}</div>
+                  </div>
+                  <div className="mt-0.5 text-paper-100/75 text-[14px]">{c.school}</div>
+                </article>
+              ))}
+              <ul className="pt-1 space-y-1 text-[13px] text-paper-100/70">
+                {additional.map((a) => (
+                  <li key={a}>{a}</li>
                 ))}
               </ul>
             </div>
+          </div>
 
+          {/* Interests + expertise */}
+          <div className="lg:col-span-7 space-y-10">
             <div>
-              <div className="font-mono text-[11px] uppercase tracking-ultra text-parchment-100/70 mb-3">Languages</div>
-              <ul className="flex flex-wrap gap-2">
-                {languages.map((m) => (
-                  <li key={m} className="rounded-full border border-parchment-100/20 bg-forest-700/40 px-3.5 py-1.5 text-[13px] text-parchment-100/90">
-                    {m}
-                  </li>
+              <Heading icon="endoscope">Areas of interest</Heading>
+              <div className="mt-4 grid sm:grid-cols-3 gap-3">
+                {interests.map((i) => (
+                  <div key={i.title} className="rounded-2xl bg-paper-50 text-ink-900 p-5">
+                    <div className="font-display text-[16px] text-brand-700">{i.title}</div>
+                    <p className="mt-1.5 text-[13px] leading-[1.55] text-ink-700">{i.body}</p>
+                  </div>
                 ))}
-              </ul>
+              </div>
+            </div>
+
+            <div className="grid sm:grid-cols-2 gap-10">
+              <div>
+                <Heading icon="briefcase">Medical expertise</Heading>
+                <ul className="mt-4 space-y-2">
+                  {expertise.map((e) => (
+                    <li key={e} className="flex items-center gap-2.5 text-[14px] text-paper-100/90">
+                      <span className="h-1 w-3 rounded-full bg-brand-300" />
+                      {e}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="space-y-8">
+                <div>
+                  <Heading icon="language">Languages</Heading>
+                  <ul className="mt-4 flex flex-wrap gap-2">
+                    {languages.map((m) => (
+                      <li key={m} className="rounded-full border border-paper-100/25 bg-brand-900/40 px-3.5 py-1.5 text-[13px] text-paper-50">
+                        {m}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div>
+                  <Heading icon="rupee">Consultation fee</Heading>
+                  <p className="mt-3 font-display text-[28px] text-paper-50 leading-none">₹500 – ₹700</p>
+                  <p className="mt-2 text-[13px] text-paper-100/70">Approximate. Confirmed at the time of booking.</p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -94,9 +132,18 @@ export default function Education() {
   );
 }
 
+function Heading({ icon, children }: { icon: Parameters<typeof Icon>[0]["name"]; children: React.ReactNode }) {
+  return (
+    <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-ultra text-brand-200">
+      <Icon name={icon} className="w-4 h-4" />
+      {children}
+    </div>
+  );
+}
+
 function DotsPattern() {
   return (
-    <svg aria-hidden className="pointer-events-none absolute inset-0 w-full h-full text-parchment-100/8">
+    <svg aria-hidden className="pointer-events-none absolute inset-0 w-full h-full text-paper-100/[0.06]">
       <defs>
         <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
           <circle cx="1" cy="1" r="1" fill="currentColor" />

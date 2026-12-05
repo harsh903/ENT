@@ -3,25 +3,25 @@
 @tailwind utilities;
 
 :root {
-  --grain-opacity: 0.06;
+  --grain-opacity: 0.03;
 }
 
 html, body {
-  background: theme(colors.parchment.100);
+  background: theme(colors.paper.100);
   color: theme(colors.ink.800);
 }
 
 body {
   background-image:
-    radial-gradient(900px 600px at 12% -10%, rgba(201,123,90,0.08), transparent 60%),
-    radial-gradient(800px 500px at 95% 5%, rgba(31,61,46,0.07), transparent 65%),
-    radial-gradient(1100px 800px at 85% 110%, rgba(217,178,94,0.07), transparent 60%);
+    radial-gradient(900px 600px at 12% -10%, rgba(56,176,232,0.12), transparent 60%),
+    radial-gradient(800px 500px at 95% 5%, rgba(124,203,242,0.14), transparent 65%),
+    radial-gradient(1100px 800px at 85% 110%, rgba(56,176,232,0.06), transparent 60%);
   min-height: 100vh;
 }
 
 ::selection {
-  background: theme(colors.terracotta.500);
-  color: theme(colors.parchment.50);
+  background: theme(colors.brand.500);
+  color: theme(colors.paper.50);
 }
 
 /* Subtle paper grain overlay */
@@ -75,7 +75,7 @@ body {
 
 /* Custom focus ring */
 *:focus-visible {
-  outline: 2px solid theme(colors.terracotta.500);
+  outline: 2px solid theme(colors.brand.500);
   outline-offset: 3px;
   border-radius: 2px;
 }
@@ -88,29 +88,12 @@ html { scroll-behavior: smooth; }
   font-weight: 600;
 }
 
-/* Duotone image treatment — keeps mixed photo sources visually cohesive */
-.duotone {
-  position: relative;
-  overflow: hidden;
-  background: theme(colors.forest.600);
-}
-.duotone img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  filter: grayscale(1) contrast(1.05) brightness(0.95);
-  mix-blend-mode: luminosity;
-  opacity: 0.92;
-}
-.duotone::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(31,61,46,0.18), rgba(201,123,90,0.18));
-  pointer-events: none;
-}
-.duotone--warm { background: theme(colors.terracotta.700); }
-.duotone--warm img { mix-blend-mode: luminosity; }
-.duotone--warm::after { background: linear-gradient(180deg, rgba(138,72,48,0.25), rgba(31,61,46,0.20)); }
-
+/* Long-form article typography (blog) */
+.prose-article h2 { font-weight: 600; font-size: 1.6rem; line-height: 1.2; letter-spacing: -0.02em; color: theme(colors.ink.900); margin-top: 2.6rem; }
+.prose-article h3 { font-weight: 600; font-size: 1.2rem; color: theme(colors.ink.900); margin-top: 2rem; }
+.prose-article p  { margin-top: 1.1rem; font-size: 17px; line-height: 1.8; color: theme(colors.ink.700); }
+.prose-article ul { margin-top: 1.1rem; padding-left: 1.2rem; list-style: disc; color: theme(colors.ink.700); }
+.prose-article li { margin-top: 0.5rem; font-size: 17px; line-height: 1.7; }
+.prose-article li::marker { color: theme(colors.brand.500); }
+.prose-article strong { color: theme(colors.ink.900); font-weight: 600; }
+.prose-article blockquote { margin-top: 1.6rem; border-left: 3px solid theme(colors.brand.400); padding: 0.2rem 0 0.2rem 1.2rem; font-size: 19px; line-height: 1.6; color: theme(colors.ink.900); }

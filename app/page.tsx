@@ -7,6 +7,7 @@ import Approach from "@/components/Approach";
 import Experience from "@/components/Experience";
 import Education from "@/components/Education";
 import Testimonials from "@/components/Testimonials";
+import BlogTeaser from "@/components/BlogTeaser";
 import Clinic from "@/components/Clinic";
 import FAQ from "@/components/FAQ";
 import Booking from "@/components/Booking";
@@ -21,9 +22,10 @@ export default function Page() {
       <About />
       <Services />
       <Approach />
-      <Experience />
       <Education />
+      <Experience />
       <Testimonials />
+      <BlogTeaser />
       <Clinic />
       <FAQ />
       <Booking />

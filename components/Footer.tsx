@@ -1,11 +1,11 @@
 export default function Footer() {
   return (
-    <footer className="relative bg-parchment-100 border-t border-ink-900/10">
+    <footer className="relative bg-paper-100 border-t border-ink-900/10">
       <div className="mx-auto max-w-[1320px] px-6 lg:px-10 py-12">
         <div className="grid lg:grid-cols-12 gap-10">
           <div className="lg:col-span-5">
             <div className="flex items-center gap-3">
-              <span className="grid place-items-center w-10 h-10 rounded-full bg-forest-600 text-parchment-50">
+              <span className="grid place-items-center w-10 h-10 rounded-full bg-brand-600 text-paper-50">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
                   <path d="M4 18 V8 l8 8 8-8 V18" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/>
                   <circle cx="12" cy="20" r="0.9" fill="currentColor"/>
@@ -13,13 +13,13 @@ export default function Footer() {
               </span>
               <div className="leading-tight">
                 <div className="font-display text-[20px] tracking-tightest text-ink-900">Jagvani Health &amp; Wellness</div>
-                <div className="font-mono text-[10px] uppercase tracking-ultra text-ink-500">ENT · Vertigo & Balance Care · Old Goa</div>
+                <div className="font-mono text-[10px] uppercase tracking-ultra text-ink-500">ENT · Vertigo & Balance · Wellbeing · Old Goa</div>
               </div>
             </div>
 
             <div className="mt-6 flex items-center gap-3">
               {["instagram", "facebook", "linkedin", "whatsapp"].map((n) => (
-                <a key={n} href="#" aria-label={n} className="grid place-items-center w-9 h-9 rounded-full border border-ink-900/15 text-ink-700 hover:border-forest-600 hover:text-forest-600 transition-colors">
+                <a key={n} href="#" aria-label={n} className="grid place-items-center w-9 h-9 rounded-full border border-ink-900/15 text-ink-700 hover:border-brand-600 hover:text-brand-600 transition-colors">
                   <SocialIcon name={n} />
                 </a>
               ))}
@@ -35,8 +35,8 @@ export default function Footer() {
 
           <div className="lg:col-span-2">
             <FooterCol title="Reach">
-              <p>+91 85540 01561</p>
-              <p>+91 70666 01725</p>
+              <p><a href="tel:+918554001561" className="link-underline">+91 85540 01561</a></p>
+              <p><a href="https://wa.me/917066601725" className="link-underline">+91 70666 01725</a></p>
               <p>mukhoanu009@gmail.com</p>
             </FooterCol>
           </div>
@@ -44,7 +44,7 @@ export default function Footer() {
           <div className="lg:col-span-2">
             <FooterCol title="Sections">
               <ul className="space-y-1 text-[13px]">
-                {[["About", "#about"], ["Services", "#services"], ["Clinic", "#clinic"], ["FAQ", "#faq"], ["Book", "#book"]].map(([k, h]) => (
+                {[["About", "/#about"], ["Services", "/#services"], ["The Doctor", "/#doctor"], ["Blog", "/blog"], ["FAQ", "/#faq"], ["Book", "/#book"]].map(([k, h]) => (
                   <li key={k}><a href={h} className="link-underline text-ink-700">{k}</a></li>
                 ))}
               </ul>
@@ -55,7 +55,7 @@ export default function Footer() {
         <div className="mt-10 deco-rule text-ink-400" />
 
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3 text-[11px] font-mono uppercase tracking-ultra text-ink-500">
-          <span>© {new Date().getFullYear()} Jagvani Health &amp; Wellness Clinic · Dr. Anushri Mukhopadhyay · Est. 2025</span>
+          <span>© {new Date().getFullYear()} Jagvani Health &amp; Wellness Clinic · Dr. Anushri Mukhopadhyay, MBBS, MS (ENT), DNB</span>
           <span>Designed in Goa</span>
         </div>
       </div>
@@ -66,7 +66,7 @@ export default function Footer() {
 function FooterCol({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div>
-      <div className="font-mono text-[11px] uppercase tracking-ultra text-terracotta-600 mb-3">{title}</div>
+      <div className="font-mono text-[11px] uppercase tracking-ultra text-brand-600 mb-3">{title}</div>
       <div className="text-[13px] text-ink-700 leading-[1.6]">{children}</div>
     </div>
   );

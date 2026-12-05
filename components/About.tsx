@@ -1,43 +1,48 @@
-import { ClinicRoomIllo } from "./Illos";
+import Photo from "./Photo";
 
 export default function About() {
   return (
     <section id="about" className="relative py-24 lg:py-28">
       <div className="mx-auto max-w-[1320px] px-6 lg:px-10">
-        <SectionLabel index="01" title="About" />
+        <SectionLabel index="01" title="About the clinic" />
 
         <div className="mt-10 grid lg:grid-cols-12 gap-10 items-center">
-          <figure className="lg:col-span-5 rounded-3xl aspect-[4/5] border border-ink-900/8 overflow-hidden bg-parchment-200">
-            <ClinicRoomIllo className="w-full h-full" />
+          <figure className="lg:col-span-5 rounded-3xl aspect-[4/5] border border-brand-100 overflow-hidden">
+            <Photo slot="consult" icon="history" label="Consultation room" alt="Dr. Mukhopadhyay in consultation with a patient" />
           </figure>
 
-          {/* Copy */}
           <div className="lg:col-span-7">
-            <h2 className="font-display tracking-tightest text-[40px] sm:text-[54px] lg:text-[64px] leading-[0.98] text-ink-900 text-balance">
-              One doctor.
-              <br/>
-              One chair.
-              <br/>
-              <span className="italic font-light text-forest-600">One careful conversation.</span>
+            <h2 className="font-display tracking-tightest text-[36px] sm:text-[48px] lg:text-[56px] leading-[1.02] text-ink-900 text-balance">
+              Your ENT care centre
+              <span className="font-light text-brand-600"> in Old Goa.</span>
             </h2>
-            <p className="mt-6 max-w-[52ch] text-[15px] leading-[1.7] text-ink-700">
-              An ENT and Vertigo &amp; Balance Care clinic at Kadamba Plateau, Old Goa, established in September 2025. With 20–25+ years across clinical practice, government healthcare, international medical education and corporate healthcare, and 5,000+ consultations to date, Dr. Mukhopadhyay combines clinical expertise with a patient-focused approach.
+            <p className="mt-6 max-w-[56ch] text-[15.5px] leading-[1.75] text-ink-700">
+              Jagvani Health &amp; Wellness Clinic looks after the ear, nose and throat, along with vertigo, balance
+              problems and general wellbeing. Children and adults are both seen here, whether it is a blocked ear, a
+              sinus that keeps flaring up, a sore throat that won&apos;t settle, or dizziness that has been quietly
+              getting in the way of everyday life.
             </p>
-            <p className="mt-4 max-w-[52ch] text-[15px] leading-[1.7] text-ink-700">
-              Her care also draws on a holistic perspective informed by the Vedic Shastras, considering the individual as a whole while maintaining a professional medical approach.
+            <p className="mt-4 max-w-[56ch] text-[15.5px] leading-[1.75] text-ink-700">
+              The clinic is led by Dr. Anushri Mukhopadhyay (MBBS, MS ENT, DNB), who has spent more than 20 years in
+              medicine. Her way of working is simple: take time to understand the problem properly, find the cause,
+              and treat it in the least invasive way that will actually work.
             </p>
 
-            <ul className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 text-[13px]">
+            <ul className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 text-[14px]">
               {[
-                "Established September 2025",
-                "Daily consultations · Mon to Sat",
-                "On-site otology",
-                "On-site endoscopy",
-                "5,000+ consultations",
-                "Bengali · English · Hindi",
+                "ENT care for children & adults",
+                "Nasal & throat endoscopy on site",
+                "Vertigo & balance assessment",
+                "Conservative treatment first",
+                "English · Hindi · Bengali · Sanskrit",
+                "Consultation ₹500–₹700",
               ].map((b) => (
-                <li key={b} className="flex items-center gap-2 text-ink-700">
-                  <span className="inline-block h-1 w-3 bg-terracotta-500" />
+                <li key={b} className="flex items-center gap-2.5 text-ink-700">
+                  <span className="grid place-items-center w-5 h-5 rounded-full bg-brand-50 text-brand-600">
+                    <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+                      <path d="m2 5 2 2 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </span>
                   {b}
                 </li>
               ))}
@@ -49,12 +54,12 @@ export default function About() {
   );
 }
 
-export function SectionLabel({ index, title }: { index: string; title: string }) {
+export function SectionLabel({ index, title, light = false }: { index: string; title: string; light?: boolean }) {
   return (
     <div className="flex items-center gap-4">
-      <span className="font-mono text-[11px] uppercase tracking-ultra text-terracotta-600">§ {index}</span>
-      <span className="deco-rule w-12 text-ink-400" />
-      <span className="font-mono text-[11px] uppercase tracking-ultra text-ink-600">{title}</span>
+      <span className={`font-mono text-[11px] uppercase tracking-ultra ${light ? "text-brand-200" : "text-brand-600"}`}>{index}</span>
+      <span className={`deco-rule w-12 ${light ? "text-paper-100/40" : "text-brand-300"}`} />
+      <span className={`font-mono text-[11px] uppercase tracking-ultra ${light ? "text-paper-100/80" : "text-ink-600"}`}>{title}</span>
     </div>
   );
 }

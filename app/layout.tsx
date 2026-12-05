@@ -3,14 +3,14 @@ import { inter, jetbrains } from "./fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Jagvani Health & Wellness Clinic · ENT, Vertigo & Balance Care · Dr. Anushri Mukhopadhyay, Old Goa",
+  title: "Dr. Anushri Mukhopadhyay · ENT Specialist in Old Goa · Jagvani Health & Wellness Clinic",
   description:
-    "ENT and Vertigo & Balance Care at Kadamba Plateau, Old Goa. Dr. Anushri Mukhopadhyay (MBBS, DNS, MS-ENT, MBA, AFIH): daily ENT consultations with on-site otology & endoscopy, plus vertigo, BPPV, tinnitus & hearing care. 20–25+ years of experience, 5,000+ consultations. Open Monday to Saturday.",
+    "ENT, vertigo & balance care in Old Goa. Dr. Anushri Mukhopadhyay (MBBS, MS ENT, DNB), 20+ years of experience. Nasal & throat endoscopy, ear, sinus, throat and children's ENT. English, Hindi, Bengali, Sanskrit. Consultation ₹500–₹700.",
   metadataBase: new URL("https://jagvaniclinic.in"),
   openGraph: {
-    title: "Jagvani Health & Wellness Clinic · ENT, Vertigo & Balance Care, Old Goa",
+    title: "Jagvani Health & Wellness Clinic · ENT Specialist in Old Goa",
     description:
-      "Dr. Anushri Mukhopadhyay, ENT & Vertigo Specialist. 20–25+ years, 5,000+ consultations. On-site otology & endoscopy at Kadamba Plateau, Old Goa.",
+      "Dr. Anushri Mukhopadhyay, MBBS, MS (ENT), DNB. 20+ years in medicine. ENT, vertigo, balance and holistic wellbeing at Kadamba Plateau, Old Goa.",
     type: "website",
     locale: "en_IN",
   },
